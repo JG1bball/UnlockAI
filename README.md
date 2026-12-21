@@ -1,6 +1,6 @@
-# ImpactStack
+# UnlockAI
 
-[Explore the live directory](https://jg1bball.github.io/ImpactStack/) · [Suggest a program](https://github.com/JG1bball/ImpactStack/issues/new)
+[Explore the live directory](https://jg1bball.github.io/UnlockAI/) · [Suggest a program](https://github.com/JG1bball/UnlockAI/issues/new)
 
 Find nonprofit grants, student benefits, cloud training and open-source programs. Choose an audience and category, check the provider’s requirements and save promising options. Providers handle applications and make eligibility decisions.
 
