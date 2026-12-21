@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ImpactStack • Opportunity directory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f9f5;color:#143b32;font:16px/1.5 system-ui,sans-serif}
+main,header,footer{width:min(1130px,92%);margin:auto}
+header,nav,.row,.brand,footer,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header{padding:22px 0}
+.brand{font-size:22px;font-weight:800;letter-spacing:-1px;gap:8px}
+button,select,input,a{font:inherit;color:inherit}
+button,select,a{cursor:pointer;font-size:14px;font-weight:600}
+button,select,input{padding:10px 15px;border:1px solid #d6ded7;border-radius:10px;background:white}
+button:hover,select:hover,article:hover{border-color:#57836c}
+nav button{background:transparent;border:0}
+[aria-pressed=true],.primary{background:#133d33;color:white}
+a{text-underline-offset:4px}
+.hero{background:#10392f;color:#fcfff6;position:relative;overflow:hidden;border-radius:24px;padding:42px 5%}
+.art{position:absolute;width:39%;height:100%;right:1%;top:0}
+.hero div{position:relative;max-width:62%}
+small,.tag{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+.hero small,em{color:#d3fa8b}
+h1{font:normal clamp(42px,5.1vw,72px)/1.01 Georgia,serif;letter-spacing:-.045em;margin:16px 0}
+.hero p{color:#dbece3;max-width:510px;margin:0 0 22px}
+.hero button{background:#d3fa8b;color:#143b32;border:none;padding:12px 19px}
+h2{font-size:26px;letter-spacing:-1px;margin:0}
+#section{margin:34px 0 18px}
+.tools{margin-bottom:22px}
+input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px}
+article{display:flex;flex-direction:column;padding:22px;background:white;border:1px solid #dfe5de;border-radius:18px}
+.icon{font-weight:800;font-size:19px;border-radius:13px;width:46px;height:46px;display:grid;place-items:center}
+.tag{letter-spacing:.8px;color:#4e695e}
+h3{margin:18px 0 5px;letter-spacing:-.6px;font-size:20px}
+p,#count,footer{color:#50665e}
+article p{font-size:14px;margin:10px 0 18px}
+strong{font-size:15px;color:#176947}
+.bottom{margin-top:auto;border-top:1px solid #edf0ed;padding-top:15px}
+article select{padding:7px;font-size:13px;max-width:100%}
+details{font-size:13px;margin:0 0 16px}
+summary{cursor:pointer;font-weight:600}
+footer{margin:42px auto;padding:20px 0 32px;border-top:1px solid #d6ded7;font-size:13px}
+dialog{padding:28px;border:0;border-radius:20px;color:inherit;width:min(430px,94%)}
+dialog::backdrop{background:#092b25aa}
+label{display:block;margin:12px 0}
+label select{width:100%;margin-top:6px}
+@media(max-width:760px){.art{display:none}.hero div{max-width:none}.hero{padding:30px 6%}.tools>*{flex:1}input{flex-basis:100%}nav{gap:4px}nav button{padding:8px}header{padding:14px 0}h2{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="#10392f" d="M0 24L18 15 36 24 18 34Z"/><path fill="#60a987" d="M0 17L18 8 36 17 18 27Z"/><path fill="#aedf57" d="M0 10L18 1 36 10 18 20Z"/></svg>ImpactStack</div>
+<nav><button id="browse" aria-pressed="true">Explore</button><button id="track" aria-pressed="false">My tracker (0)</button><a href="https://github.com/JG1bball/ImpactStack/issues/new?title=Suggest%20a%20program&body=Program%20name%0AOfficial%20URL%0AEligibility%0ADeadline%20if%20known%0A" target="_blank" rel="noopener">Suggest a program ↗</a></nav></header>
+<main>
+<section class="hero">
+<svg class="art" aria-hidden="true" viewBox="0 0 410 340">
+<defs><path id="tile" d="M55 125 Q40 116 55 106 L194 34 Q205 28 218 34 L357 106 Q372 116 357 125 L218 199 Q205 205 194 199Z"/></defs>
+<g fill="none" stroke="#568b70" opacity=".5"><circle cx="205" cy="170" r="164"/><circle cx="205" cy="170" r="195"/><circle cx="205" cy="170" r="228"/></g>
+<use href="#tile" y="110" fill="#519777"/><use href="#tile" y="55" fill="#a2d8bc"/><use href="#tile" fill="#d3fa8b"/>
+<path d="M159 137L247 92M189 89L247 92 238 125" stroke="#133d33" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path fill="#fffad8" d="M332 22q2 24 23 26-21 2-23 26-2-24-23-26 21-2 23-26M60 248q2 16 17 18-15 2-17 18-2-16-17-18 15-2 17-18"/>
+</svg>
+<div><small>Opportunity directory</small><h1>Find the tools to<br><em>fund your mission.</em></h1>
+<p>Explore grants, free software and discounts for nonprofits, students and open-source maintainers.</p>
+<button id="match">Find my matches &nbsp; →</button></div></section>
+<section id="section"><div class="row"><h2 id="title">Explore programs</h2><span id="count" role="status"></span></div>
+<p id="note" hidden>Updates stay in this browser. Opening a program never submits an application.</p></section>
+<div class="tools"><input type="search" id="query" placeholder="Search programs, providers or benefits" aria-label="Search programs">
+<select id="who" aria-label="Audience"><option value="">All audiences</option><option>Nonprofits</option><option>Students</option><option>Maintainers</option><option>Everyone</option></select>
+<select id="topic" aria-label="Category"><option value="">All categories</option><option>Marketing</option><option>AI</option><option>Development</option><option>Productivity</option><option>Learning</option></select>
+<button id="clear">Reset</button></div>
+<div class="grid" id="cards"></div>
+<footer>Independent directory · Providers decide eligibility and terms. <a href="https://github.com/JG1bball/ImpactStack">Source &amp; contributions ↗</a></footer>
+</main>
+<dialog id="quiz"><form id="answers"><h2>Find my matches</h2>
+<label>Who are you looking for?<select id="person"></select></label>
+<label>What do you need?<select id="need"></select></label>
+<p>These filters suggest a starting point. Check each provider’s requirements before applying.</p>
+<div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Show matches →</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id)
+// Stable key, mark, color, title, audience, category, benefit, instructions, official URL, review date, optional end date (inclusive UTC)
+const programs=[
+['ads','G','#e4efff','Google Ad Grants','Nonprofits','Marketing','Up to $10,000 per month in search ads','Verify your charity with Google for Nonprofits, then request Ad Grants activation. The credit pays for eligible search ads.','https://www.google.com/grants/','2026-12-21'],
+['codex','◎','#dcf5e8','Codex for Open Source','Maintainers','AI','Six months of ChatGPT Pro if selected','Share the public repository you maintain and describe your recent work and who depends on it. Selection is competitive.','https://openai.com/form/codex-for-oss/','2026-12-21'],
+['pack','GH','#eee6ff','GitHub Student Developer Pack','Students','Development','Developer tools and partner benefits','Students aged 13+ in a degree or diploma program can verify enrollment through GitHub Education. Partner terms vary.','https://education.github.com/pack','2026-12-21'],
+['gpt','◎','#dcf5e8','OpenAI for Nonprofits','Nonprofits','AI','Discounts on eligible ChatGPT plans','Review the supported plans and complete nonprofit verification before purchasing seats. Premium seats are excluded.','https://help.openai.com/en/articles/9359041-openai-for-nonprofits','2026-12-21'],
+['notion','N','#f3efe6','Notion for Education','Students','Productivity','Free individual education workspace','Use your eligible higher education email address and keep the workspace to one member to claim the student plan.','https://www.notion.com/product/notion-for-education','2026-12-21'],
+['aws','aws','#ffebce','AWS Educate','Everyone','Learning','Free cloud training and practice','Start with introductory cloud courses and hands-on labs. Check age and regional requirements when registering.','https://aws.amazon.com/education/awseducate/','2026-12-21'],
+['ms','M','#ffe0ce','Microsoft for Nonprofits','Nonprofits','Productivity','Technology grants and discounts','Check your organization’s legal status, mission and staff eligibility, then register for validation. Offers vary by country.','https://www.microsoft.com/en-us/nonprofits/eligibility','2026-12-21'],
+['team','GH','#eee6ff','GitHub for Nonprofits','Nonprofits','Development','Free GitHub Team or 25% off Enterprise Cloud','Apply for verification on behalf of your nonprofit and choose the plan that fits your collaborators.','https://github.com/solutions/industry/nonprofits','2026-12-21']
+]
+const stages=['Save +','Saved','Preparing','Applied','Approved','Declined']
+const key='impactstack.v1'
+let statusMap={},tracking=false,blocked=false
+try{statusMap=JSON.parse(localStorage.getItem(key))||{}}catch{}
+function render(){
+ const today=new Date().toISOString().slice(0,10)
+ const q=$('query').value.trim().toLowerCase(), audience=$('who').value, category=$('topic').value
+ const saved=programs.filter(([id])=>statusMap[id]).length
+ $('track').textContent='My tracker ('+saved+')'
+ $('browse').setAttribute('aria-pressed',!tracking)
+ $('track').setAttribute('aria-pressed',tracking)
+ $('title').textContent=tracking?'My applications':'Explore programs'
+ $('note').hidden=!tracking&&!blocked
+ const cards=$('cards')
+ cards.replaceChildren()
+ for(const [id,mark,color,name,group,type,benefit,info,url,checked,end] of programs){
+  const expired=end && end<today
+  if(tracking?!statusMap[id]:expired)continue
+  if(audience && group!==audience && group!=='Everyone')continue
+  if(category && type!==category)continue
+  if(![name,group,type,benefit,info].join(' ').toLowerCase().includes(q))continue
+  const card=document.createElement('article')
+  card.innerHTML=`<div class="row"><span class="icon" style="background:${color}">${mark}</span><span class="tag">${group} · ${type}</span></div>
+  <h3>${name}</h3><strong>${benefit}</strong><p>${info}</p>
+  <details><summary>Dates &amp; source</summary>Reviewed ${checked} · ${end?'Ends '+end:'No deadline recorded'}<br>${new URL(url).hostname}</details>
+  <div class="row bottom"><select aria-label="Track ${name}">${stages.map((s,i)=>'<option value="'+i+'">'+(!i&&statusMap[id]?'Remove':s)+'</option>').join('')}</select>
+  ${expired?'Closed':'<a target="_blank" rel="noopener noreferrer" href="'+url+'">View program ↗</a>'}</div>`
+  const picker=card.querySelector('select')
+  picker.value=statusMap[id]||0
+  picker.onchange=()=>{
+   if(+picker.value)statusMap[id]=+picker.value
+   else delete statusMap[id]
+   try{localStorage.setItem(key,JSON.stringify(statusMap))}catch{blocked=true;$('note').textContent='Storage blocked. Changes only last until reload.'}
+   render()
+   const next=document.querySelector('[aria-label="Track '+name+'"]')
+   ;(next||$('track')).focus({preventScroll:true})
+  }
+  cards.append(card)
+ }
+ const n=cards.childElementCount
+ $('count').textContent=n+' program'+(n===1?'':'s')
+ if(!n)cards.textContent=tracking&&!saved?'Choose Explore and use Save + on any program to start tracking.':'No matching programs. Reset filters to see more.'
+}
+function show(mode){
+ tracking=mode
+ for(const id of ['query','who','topic'])$(id).value=''
+ render()
+}
+$('track').onclick=()=>show(true)
+$('browse').onclick=()=>show(false)
+$('clear').onclick=()=>show(tracking)
+for(const id of ['who','topic','query'])$(id).oninput=render
+$('match').onclick=()=>{
+ $('person').innerHTML=$('who').innerHTML
+ $('need').innerHTML=$('topic').innerHTML
+ $('person').value=$('who').value
+ $('need').value=$('topic').value
+ $('quiz').showModal()
+}
+$('cancel').onclick=()=>$('quiz').close()
+$('answers').onsubmit=e=>{
+ e.preventDefault()
+ show(false)
+ $('who').value=$('person').value
+ $('topic').value=$('need').value
+ $('quiz').close()
+ render()
+ $('section').scrollIntoView()
+}
+render()
+setInterval(renderIfDateChanged,60000)
+let lastDay=new Date().toISOString().slice(0,10)
+function renderIfDateChanged(){
+ const now=new Date().toISOString().slice(0,10)
+ if(lastDay!==now){lastDay=now;render()}
+}
+</script>
+</body>
+</html>
