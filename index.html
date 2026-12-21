@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ImpactStack • Opportunity directory</title>
+<title>UnlockAI • Opportunity directory</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f8f9f5;color:#143b32;font:16px/1.5 system-ui,sans-serif}
@@ -52,8 +52,8 @@ label select{width:100%;margin-top:6px}
 </style>
 </head>
 <body>
-<header><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="#10392f" d="M0 24L18 15 36 24 18 34Z"/><path fill="#60a987" d="M0 17L18 8 36 17 18 27Z"/><path fill="#aedf57" d="M0 10L18 1 36 10 18 20Z"/></svg>ImpactStack</div>
-<nav><button id="browse" aria-pressed="true">Explore</button><button id="track" aria-pressed="false">My tracker (0)</button><a href="https://github.com/JG1bball/ImpactStack/issues/new?title=Suggest%20a%20program&body=Program%20name%0AOfficial%20URL%0AEligibility%0ADeadline%20if%20known%0A" target="_blank" rel="noopener">Suggest a program ↗</a></nav></header>
+<header><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="#10392f" d="M0 24L18 15 36 24 18 34Z"/><path fill="#60a987" d="M0 17L18 8 36 17 18 27Z"/><path fill="#aedf57" d="M0 10L18 1 36 10 18 20Z"/></svg>UnlockAI</div>
+<nav><button id="browse" aria-pressed="true">Explore</button><button id="track" aria-pressed="false">My tracker (0)</button><a href="https://github.com/JG1bball/UnlockAI/issues/new?title=Suggest%20a%20program&body=Program%20name%0AOfficial%20URL%0AEligibility%0ADeadline%20if%20known%0A" target="_blank" rel="noopener">Suggest a program ↗</a></nav></header>
 <main>
 <section class="hero">
 <svg class="art" aria-hidden="true" viewBox="0 0 410 340">
@@ -73,7 +73,7 @@ label select{width:100%;margin-top:6px}
 <select id="topic" aria-label="Category"><option value="">All categories</option><option>Marketing</option><option>AI</option><option>Development</option><option>Productivity</option><option>Learning</option></select>
 <button id="clear">Reset</button></div>
 <div class="grid" id="cards"></div>
-<footer>Independent directory · Providers decide eligibility and terms. <a href="https://github.com/JG1bball/ImpactStack">Source &amp; contributions ↗</a></footer>
+<footer>Independent directory · Providers decide eligibility and terms. <a href="https://github.com/JG1bball/UnlockAI">Source &amp; contributions ↗</a></footer>
 </main>
 <dialog id="quiz"><form id="answers"><h2>Find my matches</h2>
 <label>Who are you looking for?<select id="person"></select></label>
@@ -94,7 +94,7 @@ const programs=[
 ['team','GH','#eee6ff','GitHub for Nonprofits','Nonprofits','Development','Free GitHub Team or 25% off Enterprise Cloud','Apply for verification on behalf of your nonprofit and choose the plan that fits your collaborators.','https://github.com/solutions/industry/nonprofits','2026-12-21']
 ]
 const stages=['Save +','Saved','Preparing','Applied','Approved','Declined']
-const key='impactstack.v1'
+const key='unlockai.v1'
 let statusMap={},tracking=false,blocked=false
 try{statusMap=JSON.parse(localStorage.getItem(key))||{}}catch{}
 function render(){
