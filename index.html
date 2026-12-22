@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UnlockAI • Opportunity directory</title>
+<link rel="alternate" type="application/atom+xml" title="UnlockAI updates" href="https://github.com/JG1bball/UnlockAI/releases.atom">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f8f9f5;color:#143b32;font:16px/1.5 system-ui,sans-serif}
@@ -30,9 +31,9 @@ h1{font:normal clamp(42px,5.1vw,72px)/1.01 Georgia,serif;letter-spacing:-.045em;
 h2{font-size:26px;letter-spacing:-1px;margin:0}
 #section{margin:34px 0 18px}
 .tools{margin-bottom:22px}
-input{flex:1;min-width:180px}
+input{flex:1;min-width:225px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px}
-article{display:flex;flex-direction:column;padding:22px;background:white;border:1px solid #dfe5de;border-radius:18px}
+article{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;padding:22px;background:white;border:1px solid #dfe5de;border-radius:18px}
 .icon{font-weight:800;font-size:19px;border-radius:13px;width:46px;height:46px;display:grid;place-items:center}
 .tag{letter-spacing:.8px;color:#4e695e}
 h3{margin:18px 0 5px;letter-spacing:-.6px;font-size:20px}
@@ -40,7 +41,7 @@ p,#count,footer{color:#50665e}
 article p{font-size:14px;margin:10px 0 18px}
 strong{font-size:15px;color:#176947}
 .bottom{margin-top:auto;border-top:1px solid #edf0ed;padding-top:15px}
-article select{padding:7px;font-size:13px;max-width:100%}
+dialog li{margin:12px 0}article select{padding:7px;font-size:13px;max-width:100%}
 details{font-size:13px;margin:0 0 16px}
 summary{cursor:pointer;font-weight:600}
 footer{margin:42px auto;padding:20px 0 32px;border-top:1px solid #d6ded7;font-size:13px}
@@ -48,12 +49,12 @@ dialog{padding:28px;border:0;border-radius:20px;color:inherit;width:min(430px,94
 dialog::backdrop{background:#092b25aa}
 label{display:block;margin:12px 0}
 label select{width:100%;margin-top:6px}
-@media(max-width:760px){.art{display:none}.hero div{max-width:none}.hero{padding:30px 6%}.tools>*{flex:1}input{flex-basis:100%}nav{gap:4px}nav button{padding:8px}header{padding:14px 0}h2{font-size:23px}}
+@media(max-width:850px){.art{display:none}.hero div{max-width:none}.hero{padding:30px 6%}.tools>*{flex:1}input{flex-basis:100%}nav{gap:4px}nav button{padding:8px}header{padding:14px 0}h2{font-size:23px}}
 </style>
 </head>
 <body>
 <header><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="#10392f" d="M0 24L18 15 36 24 18 34Z"/><path fill="#60a987" d="M0 17L18 8 36 17 18 27Z"/><path fill="#aedf57" d="M0 10L18 1 36 10 18 20Z"/></svg>UnlockAI</div>
-<nav><button id="browse" aria-pressed="true">Explore</button><button id="track" aria-pressed="false">My tracker (0)</button><a href="https://github.com/JG1bball/UnlockAI/issues/new?title=Suggest%20a%20program&body=Program%20name%0AOfficial%20URL%0AEligibility%0ADeadline%20if%20known%0A" target="_blank" rel="noopener">Suggest a program ↗</a></nav></header>
+<nav><button id="browse" aria-pressed="true">Explore</button><button id="track" aria-pressed="false">My tracker (0)</button><button id="updates">Email alerts</button><a href="https://github.com/JG1bball/UnlockAI/issues/new?title=Suggest%20a%20program&body=Program%20name%0AOfficial%20URL%0AEligibility%0ADeadline%20if%20known%0A" target="_blank" rel="noopener">Suggest a program ↗</a></nav></header>
 <main>
 <section class="hero">
 <svg class="art" aria-hidden="true" viewBox="0 0 410 340">
@@ -63,18 +64,26 @@ label select{width:100%;margin-top:6px}
 <path d="M159 137L247 92M189 89L247 92 238 125" stroke="#133d33" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <path fill="#fffad8" d="M332 22q2 24 23 26-21 2-23 26-2-24-23-26 21-2 23-26M60 248q2 16 17 18-15 2-17 18-2-16-17-18 15-2 17-18"/>
 </svg>
-<div><small>Opportunity directory</small><h1>Find the tools to<br><em>fund your mission.</em></h1>
-<p>Explore grants, free software and discounts for nonprofits, students and open-source maintainers.</p>
+<div><small>Opportunity directory</small><h1>Find the tools to<br><em>power your work.</em></h1>
+<p>Explore grants, free software and discounts for nonprofits, students startups and open-source maintainers.</p>
 <button id="match">Find my matches &nbsp; →</button></div></section>
 <section id="section"><div class="row"><h2 id="title">Explore programs</h2><span id="count" role="status"></span></div>
 <p id="note" hidden>Updates stay in this browser. Opening a program never submits an application.</p></section>
 <div class="tools"><input type="search" id="query" placeholder="Search programs, providers or benefits" aria-label="Search programs">
-<select id="who" aria-label="Audience"><option value="">All audiences</option><option>Nonprofits</option><option>Students</option><option>Maintainers</option><option>Everyone</option></select>
-<select id="topic" aria-label="Category"><option value="">All categories</option><option>Marketing</option><option>AI</option><option>Development</option><option>Productivity</option><option>Learning</option></select>
+<select id="who" aria-label="Audience"><option value="">All audiences</option><option>Nonprofits</option><option>Students</option><option>Maintainers</option><option>Startups</option><option>Everyone</option></select>
+<select id="topic" aria-label="Category"><option value="">All categories</option><option>Marketing</option><option>AI</option><option>Development</option><option>Productivity</option><option>Learning</option><option>Design</option><option>Security</option><option>Consulting</option></select>
+<select id="channel" aria-label="Access route"><option value="">All access routes</option><option value="direct">Direct programs</option><option value="pack">Student Pack</option></select>
 <button id="clear">Reset</button></div>
 <div class="grid" id="cards"></div>
 <footer>Independent directory · Providers decide eligibility and terms. <a href="https://github.com/JG1bball/UnlockAI">Source &amp; contributions ↗</a></footer>
 </main>
+<dialog id="alerts" aria-labelledby="alertTitle"><h2 id="alertTitle">Get catalog updates</h2>
+<p>GitHub can email you when we publish a new release. This covers directory updates, not personal application reminders.</p>
+<ol><li>Sign in and open <a target="_blank" rel="noopener" href="https://github.com/JG1bball/UnlockAI">UnlockAI on GitHub ↗</a>.</li>
+<li>Under Watch, choose Custom, select Releases and apply the change.</li>
+<li>Enable email for watched repositories in <a target="_blank" rel="noopener" href="https://github.com/settings/notifications">notification settings ↗</a>.</li></ol>
+<p>Prefer a feed reader? Subscribe to the <a href="https://github.com/JG1bball/UnlockAI/releases.atom">release feed ↗</a>.</p>
+<form method="dialog"><button class="primary">Close</button></form></dialog>
 <dialog id="quiz"><form id="answers"><h2>Find my matches</h2>
 <label>Who are you looking for?<select id="person"></select></label>
 <label>What do you need?<select id="need"></select></label>
@@ -82,6 +91,7 @@ label select{width:100%;margin-top:6px}
 <div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Show matches →</button></div></form></dialog>
 <script>
 const $=id=>document.getElementById(id)
+$('updates').onclick=()=>$('alerts').showModal()
 // Stable key, mark, color, title, audience, category, benefit, instructions, official URL, review date, optional end date (inclusive UTC)
 const programs=[
 ['ads','G','#e4efff','Google Ad Grants','Nonprofits','Marketing','Up to $10,000 per month in search ads','Verify your charity with Google for Nonprofits, then request Ad Grants activation. The credit pays for eligible search ads.','https://www.google.com/grants/','2026-12-21'],
@@ -91,7 +101,110 @@ const programs=[
 ['notion','N','#f3efe6','Notion for Education','Students','Productivity','Free individual education workspace','Use your eligible higher education email address and keep the workspace to one member to claim the student plan.','https://www.notion.com/product/notion-for-education','2026-12-21'],
 ['aws','aws','#ffebce','AWS Educate','Everyone','Learning','Free cloud training and practice','Start with introductory cloud courses and hands-on labs. Check age and regional requirements when registering.','https://aws.amazon.com/education/awseducate/','2026-12-21'],
 ['ms','M','#ffe0ce','Microsoft for Nonprofits','Nonprofits','Productivity','Technology grants and discounts','Check your organization’s legal status, mission and staff eligibility, then register for validation. Offers vary by country.','https://www.microsoft.com/en-us/nonprofits/eligibility','2026-12-21'],
-['team','GH','#eee6ff','GitHub for Nonprofits','Nonprofits','Development','Free GitHub Team or 25% off Enterprise Cloud','Apply for verification on behalf of your nonprofit and choose the plan that fits your collaborators.','https://github.com/solutions/industry/nonprofits','2026-12-21']
+['team','GH','#eee6ff','GitHub for Nonprofits','Nonprofits','Development','Free GitHub Team or 25% off Enterprise Cloud','Apply for verification on behalf of your nonprofit and choose the plan that fits your collaborators.','https://github.com/solutions/industry/nonprofits','2026-12-21'],
+["direct0","Go","#d9ede6","Google Workspace for Nonprofits","Nonprofits","Productivity","Email, shared files and collaboration","Verify your nonprofit through Google and compare the included edition with paid upgrades.","https://www.google.com/nonprofits/offerings/workspace/","2026-12-22"],
+["direct1","Yo","#d9ede6","YouTube Nonprofit Program","Nonprofits","Marketing","Video outreach and fundraising tools","Connect a channel through Google for Nonprofits. YouTube Giving has additional US public charity rules.","https://www.google.com/nonprofits/offerings/youtube-nonprofit-program/","2026-12-22"],
+["direct2","Go","#d9ede6","Google Maps Platform","Nonprofits","Development","Up to $250 in monthly map credits","Use your nonprofit account to request credits for projects like service maps and community directories.","https://www.google.com/nonprofits/offerings/google-earth-and-maps/","2026-12-22"],
+["direct3","Ca","#d9ede6","Canva for Nonprofits","Nonprofits","Design","Design tools for up to 50 team members","Check registration and mission requirements, then apply with proof of nonprofit status.","https://www.canva.com/canva-for-nonprofits/","2026-12-22"],
+["direct4","No","#d9ede6","Notion for Nonprofits","Nonprofits","Productivity","Business workspace discount","Check country coverage and validation requirements before choosing a paid workspace.","https://www.notion.com/nonprofits","2026-12-22"],
+["direct6","Sl","#d9ede6","Slack for Nonprofits","Nonprofits","Productivity","Plan discounts based on team size","Have a workspace owner review Pro and Business+ terms and submit the organization for validation.","https://slack.com/help/articles/204368833-Apply-for-the-Slack-for-Nonprofits-discount","2026-12-22"],
+["direct8","Cl","#d9ede6","Claude for Nonprofits","Nonprofits","AI","Discounted AI for eligible organizations","Read Anthropic’s program overview and follow its application link for the latest plan and seat requirements.","https://www.anthropic.com/news/claude-for-nonprofits","2026-12-22"],
+["direct9","AW","#d9ede6","AWS Nonprofit Credit Program","Nonprofits","Development","Up to $5,000 in promotional credits","Estimate cloud usage first. Check the application partner, fees and covered services for your country.","https://aws.amazon.com/government-education/nonprofits/nonprofit-credit-program/","2026-12-22"],
+["direct12","Cl","#d9ede6","Cloudflare Project Galileo","Nonprofits","Security","Free website protection for public interest groups","Describe your journalism, civil society, democracy or human rights work and the risks to your website.","https://www.cloudflare.com/galileo/","2026-12-22"],
+["direct24","Te","#d9ede6","TechSoup","Nonprofits","Productivity","Donated and discounted technology","Register your organization and compare qualification rules and administrative fees for each product.","https://www.techsoup.org/","2026-12-22"],
+["direct27","Ta","#d9ede6","Taproot Plus","Nonprofits","Consulting","Skilled volunteers for nonprofit projects","Define a specific challenge such as a fundraising plan or a board workshop and request pro bono help.","https://www.taprootplus.org/","2026-12-22"],
+["direct28","Tw","#d9ede6","Twilio Impact Access","Nonprofits","Marketing","Communications credits and discounts","Check whether your social impact organization qualifies before planning a text or voice campaign.","https://www.twilio.org/benefits","2026-12-22"],
+["direct10","Fi","#d9ede6","Figma for Education","Students","Design","Design and prototyping for school","Verify student or educator status and choose the right education workspace for your institution.","https://www.figma.com/education/","2026-12-22"],
+["direct11","Je","#d9ede6","JetBrains Open Source","Maintainers","Development","Project licenses for development tools","Review the open-source project requirements and prepare a public link showing your work.","https://www.jetbrains.com/community/opensource/","2026-12-22"],
+["direct17","Mi","#d9ede6","Microsoft for Startups","Startups","Development","Azure credits for qualifying startups","Review the current credit tiers and submit your startup details before committing cloud spend.","https://www.microsoft.com/en-us/startups","2026-12-22"],
+["direct18","AW","#d9ede6","AWS Activate","Startups","Development","Credits toward eligible AWS services","Check startup age and funding stage. Some tiers require an affiliated investor or accelerator.","https://aws.amazon.com/startups/credits","2026-12-22"],
+["direct19","Go","#d9ede6","Google for Startups Cloud","Startups","Development","Cloud infrastructure credits","Compare funding-stage tracks and previous credit restrictions before applying.","https://cloud.google.com/startup","2026-12-22"],
+["direct20","Hu","#d9ede6","HubSpot for Startups","Startups","Marketing","Discounted CRM subscriptions","Review funding, partner affiliation and new-customer requirements. Check pricing after the discount ends.","https://www.hubspot.com/startups","2026-12-22"],
+["direct21","No","#d9ede6","Notion for Startups","Startups","AI","Up to six months of Business with AI","Check funding stage, prior use and partner eligibility to determine your trial length.","https://www.notion.com/startups","2026-12-22"],
+["directa0","Cl","#d9ede6","Claude for Open Source","Maintainers","AI","Six months of Claude Ultra if selected","Check contribution thresholds for maintainers, core contributors and community builders. Include public evidence.","https://claude.com/contact-sales/claude-for-oss","2026-12-22"],
+["directa1","Cl","#d9ede6","Claude Academy","Everyone","AI","Free courses from Anthropic","Explore introductory AI fluency lessons or choose a technical course for building with Claude.","https://www.anthropic.com/learn","2026-12-22"],
+["directa2","Hu","#d9ede6","Hugging Face LLM Course","Everyone","AI","Practical language model training","Start with the introductory chapter. Python experience helps with the code exercises.","https://huggingface.co/learn/llm-course/chapter1/1","2026-12-22"],
+["directa3","El","#d9ede6","Elements of AI","Everyone","AI","Free introduction to artificial intelligence","Choose the introductory track for a guided overview of AI concepts and everyday applications.","https://www.elementsofai.com/","2026-12-22"],
+["directa5","Go","#d9ede6","Google Machine Learning Crash Course","Everyone","AI","Interactive machine learning lessons","Review the prerequisites and try a module on regression, classification or neural networks.","https://developers.google.com/machine-learning/crash-course","2026-12-22"],
+["directa6","Op","#d9ede6","OpenAI Academy","Everyone","AI","Guided AI lessons and practice","Browse the course catalog and check enrollment instructions for your selected topic.","https://openai.com/academy/","2026-12-22"],
+["pack0","Na","#eee6ff","Name.com","Students","Development","Select domain registration","Verify enrollment with GitHub Education. Find Name.com in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Name.com","2026-12-22"],
+["pack1","Na","#eee6ff","Namecheap","Students","Development","One year of .me registration","Verify enrollment with GitHub Education. Find Namecheap in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Namecheap","2026-12-22"],
+["pack2","Mi","#eee6ff","Microsoft Azure","Students","Development","$100 in cloud credits for eligible students","Verify enrollment with GitHub Education. Find Microsoft Azure in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Microsoft%20Azure","2026-12-22"],
+["pack3","TE","#eee6ff",".TECH","Students","Development","One standard .tech domain for a year","Verify enrollment with GitHub Education. Find .TECH in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20.TECH","2026-12-22"],
+["pack4","Gi","#eee6ff","GitHub","Students","Development","Pro account during verified enrollment","Verify enrollment with GitHub Education. Find GitHub in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20GitHub","2026-12-22"],
+["pack5","Mi","#eee6ff","Microsoft 365","Students","Productivity","Education pricing on office apps","Verify enrollment with GitHub Education. Find Microsoft 365 in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Microsoft%20365","2026-12-22"],
+["pack6","No","#eee6ff","Notion","Students","AI","Extra AI responses on the education plan","Verify enrollment with GitHub Education. Find Notion in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Notion","2026-12-22"],
+["pack7","He","#eee6ff","Heroku","Students","Development","$13 in monthly hosting credits for two years","Verify enrollment with GitHub Education. Find Heroku in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Heroku","2026-12-22"],
+["pack8","Gi","#eee6ff","GitHub Copilot","Students","AI","Student access to the AI coding assistant","Verify enrollment with GitHub Education. Find GitHub Copilot in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20GitHub%20Copilot","2026-12-22"],
+["pack9","Da","#eee6ff","DataCamp","Students","Learning","Three months of data skills training","Verify enrollment with GitHub Education. Find DataCamp in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20DataCamp","2026-12-22"],
+["pack10","Je","#eee6ff","JetBrains","Students","Development","Renewable student IDE subscription","Verify enrollment with GitHub Education. Find JetBrains in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20JetBrains","2026-12-22"],
+["pack11","1P","#eee6ff","1Password","Students","Security","Two years of password management","Verify enrollment with GitHub Education. Find 1Password in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%201Password","2026-12-22"],
+["pack12","Bo","#eee6ff","Boot.dev","Students","Learning","Three months of backend coding practice","Verify enrollment with GitHub Education. Find Boot.dev in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Boot.dev","2026-12-22"],
+["pack13","Mo","#eee6ff","MongoDB","Students","Development","$50 toward Atlas databases","Verify enrollment with GitHub Education. Find MongoDB in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20MongoDB","2026-12-22"],
+["pack14","Te","#eee6ff","Termius","Students","Development","SSH team and Pro tools during enrollment","Verify enrollment with GitHub Education. Find Termius in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Termius","2026-12-22"],
+["pack15","Da","#eee6ff","Datadog","Students","Development","Two years of monitoring for up to ten servers","Verify enrollment with GitHub Education. Find Datadog in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Datadog","2026-12-22"],
+["pack16","Ed","#eee6ff","Educative","Students","Learning","Six months of hands-on programming courses","Verify enrollment with GitHub Education. Find Educative in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Educative","2026-12-22"],
+["pack17","Mi","#eee6ff","Microsoft Azure (for ages 13-17)","Students","Development","Selected cloud services for ages 13–17","Verify enrollment with GitHub Education. Find Microsoft Azure (for ages 13-17) in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Microsoft%20Azure%20(for%20ages%2013-17)","2026-12-22"],
+["pack18","Te","#eee6ff","Testmail","Students","Development","Essential email testing plan during enrollment","Verify enrollment with GitHub Education. Find Testmail in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Testmail","2026-12-22"],
+["pack19","Gi","#eee6ff","GitHub Codespaces","Students","Development","Pro-level cloud development allowances","Verify enrollment with GitHub Education. Find GitHub Codespaces in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20GitHub%20Codespaces","2026-12-22"],
+["pack20","Co","#eee6ff","Codedex","Students","Learning","One month of Club coding challenges","Verify enrollment with GitHub Education. Find Codedex in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Codedex","2026-12-22"],
+["pack21","St","#eee6ff","Stripe","Students","Development","$25 toward eligible payment processing fees","Verify enrollment with GitHub Education. Find Stripe in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Stripe","2026-12-22"],
+["pack23","Se","#eee6ff","Sentry","Students","Development","Error tracking and performance monitoring quotas","Verify enrollment with GitHub Education. Find Sentry in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Sentry","2026-12-22"],
+["pack24","Cl","#eee6ff","Clerk","Students","Development","Pro authentication tools during enrollment","Verify enrollment with GitHub Education. Find Clerk in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Clerk","2026-12-22"],
+["pack25","Fr","#eee6ff","FrontendMasters","Students","Learning","Six months of web development workshops","Verify enrollment with GitHub Education. Find FrontendMasters in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20FrontendMasters","2026-12-22"],
+["pack26","Ca","#eee6ff","Camber","Students","Development","Student computing plan while enrolled","Verify enrollment with GitHub Education. Find Camber in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Camber","2026-12-22"],
+["pack27","Br","#eee6ff","BrowserStack","Students","Development","One year of single-user mobile testing","Verify enrollment with GitHub Education. Find BrowserStack in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20BrowserStack","2026-12-22"],
+["pack28","Mi","#eee6ff","Microsoft Visual Studio Dev Essentials","Students","Development","Developer software and learning resources","Verify enrollment with GitHub Education. Find Microsoft Visual Studio Dev Essentials in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Microsoft%20Visual%20Studio%20Dev%20Essentials","2026-12-22"],
+["pack29","Gi","#eee6ff","Github Campus Experts","Students","Learning","Apply for student community leadership training","Verify enrollment with GitHub Education. Find Github Campus Experts in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Github%20Campus%20Experts","2026-12-22"],
+["pack30","Ap","#eee6ff","Appwrite","Students","Development","Two projects on the education plan","Verify enrollment with GitHub Education. Find Appwrite in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Appwrite","2026-12-22"],
+["pack32","Ne","#eee6ff","New Relic","Students","Development","Application monitoring during enrollment","Verify enrollment with GitHub Education. Find New Relic in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20New%20Relic","2026-12-22"],
+["pack33","No","#eee6ff","Notion Template Collection","Students","Productivity","Course planning and hackathon templates","Verify enrollment with GitHub Education. Find Notion Template Collection in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Notion%20Template%20Collection","2026-12-22"],
+["pack34","Lo","#eee6ff","LocalStack","Students","Development","Local AWS emulation license","Verify enrollment with GitHub Education. Find LocalStack in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20LocalStack","2026-12-22"],
+["pack35","Bo","#eee6ff","Bootstrap Studio","Students","Design","Visual web design license during enrollment","Verify enrollment with GitHub Education. Find Bootstrap Studio in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Bootstrap%20Studio","2026-12-22"],
+["pack36","Zy","#eee6ff","Zyte","Students","Development","One Scrapy Cloud unit for web projects","Verify enrollment with GitHub Education. Find Zyte in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Zyte","2026-12-22"],
+["pack37","Ic","#eee6ff","IconScout","Students","Design","Monthly selection of premium icons","Verify enrollment with GitHub Education. Find IconScout in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20IconScout","2026-12-22"],
+["pack38","De","#eee6ff","Deepnote","Students","Development","Team data notebooks during enrollment","Verify enrollment with GitHub Education. Find Deepnote in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Deepnote","2026-12-22"],
+["pack39","Ar","#eee6ff","Arduino","Students","Development","Six months of cloud tools and hardware deals","Verify enrollment with GitHub Education. Find Arduino in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Arduino","2026-12-22"],
+["pack40","Po","#eee6ff","PomoDone","Students","Productivity","Two years on the Lite productivity plan","Verify enrollment with GitHub Education. Find PomoDone in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20PomoDone","2026-12-22"],
+["pack41","Po","#eee6ff","Polypane","Students","Development","One year of responsive browser testing","Verify enrollment with GitHub Education. Find Polypane in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Polypane","2026-12-22"],
+["pack42","Ic","#eee6ff","Icons8","Students","Design","Three months of design assets","Verify enrollment with GitHub Education. Find Icons8 in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Icons8","2026-12-22"],
+["pack43","Sc","#eee6ff","Scrimba","Students","Learning","One month of interactive Pro lessons","Verify enrollment with GitHub Education. Find Scrimba in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Scrimba","2026-12-22"],
+["pack44","Vi","#eee6ff","Visme","Students","Design","Three months of Starter presentation tools","Verify enrollment with GitHub Education. Find Visme in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Visme","2026-12-22"],
+["pack45","Do","#eee6ff","Doppler","Students","Security","Team secrets management during enrollment","Verify enrollment with GitHub Education. Find Doppler in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Doppler","2026-12-22"],
+["pack46","La","#eee6ff","LambdaTest","Students","Development","One year of live browser testing","Verify enrollment with GitHub Education. Find LambdaTest in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20LambdaTest","2026-12-22"],
+["pack47","Co","#eee6ff","CodeScene","Students","Development","Code quality insights for private repositories","Verify enrollment with GitHub Education. Find CodeScene in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20CodeScene","2026-12-22"],
+["pack48","Ha","#eee6ff","HazeOver","Students","Productivity","Mac focus app license with minor updates","Verify enrollment with GitHub Education. Find HazeOver in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20HazeOver","2026-12-22"],
+["pack49","Tr","#eee6ff","Travis CI","Students","Development","Private builds during enrollment","Verify enrollment with GitHub Education. Find Travis CI in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Travis%20CI","2026-12-22"],
+["pack50","Gi","#eee6ff","GitLens","Students","Development","Six months of GitKraken student tools","Verify enrollment with GitHub Education. Find GitLens in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20GitLens","2026-12-22"],
+["pack51","Ad","#eee6ff","Adafruit","Students","Development","One year of IO+ and hardware deals","Verify enrollment with GitHub Education. Find Adafruit in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Adafruit","2026-12-22"],
+["pack52","To","#eee6ff","ToDiagram","Students","Design","Pro diagram editor access","Verify enrollment with GitHub Education. Find ToDiagram in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20ToDiagram","2026-12-22"],
+["pack53","Bl","#eee6ff","Blackfire","Students","Development","Developer subscription for app profiling","Verify enrollment with GitHub Education. Find Blackfire in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Blackfire","2026-12-22"],
+["pack54","As","#eee6ff","AstraSecurity","Students","Security","Six months of website security monitoring","Verify enrollment with GitHub Education. Find AstraSecurity in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20AstraSecurity","2026-12-22"],
+["pack55","Pa","#eee6ff","Pageclip","Students","Development","Basic form capture during enrollment","Verify enrollment with GitHub Education. Find Pageclip in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Pageclip","2026-12-22"],
+["pack56","Re","#eee6ff","Requestly","Students","Development","One year of professional API testing tools","Verify enrollment with GitHub Education. Find Requestly in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Requestly","2026-12-22"],
+["pack58","Si","#eee6ff","SimpleAnalytics","Students","Marketing","One year of Starter website analytics","Verify enrollment with GitHub Education. Find SimpleAnalytics in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20SimpleAnalytics","2026-12-22"],
+["pack59","In","#eee6ff","InterviewCake","Students","Learning","One week of interview preparation","Verify enrollment with GitHub Education. Find InterviewCake in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20InterviewCake","2026-12-22"],
+["pack60","Al","#eee6ff","AlgoExpert","Students","Learning","20 coding interview practice problems","Verify enrollment with GitHub Education. Find AlgoExpert in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20AlgoExpert","2026-12-22"],
+["pack61","Wo","#eee6ff","WorkingCopy","Students","Development","Pro mobile Git features during enrollment","Verify enrollment with GitHub Education. Find WorkingCopy in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20WorkingCopy","2026-12-22"],
+["pack62","Im","#eee6ff","Imgbot","Students","Design","Project image optimization during enrollment","Verify enrollment with GitHub Education. Find Imgbot in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Imgbot","2026-12-22"],
+["pack63","Xo","#eee6ff","Xojo","Students","Development","Pro app development license during enrollment","Verify enrollment with GitHub Education. Find Xojo in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Xojo","2026-12-22"],
+["pack65","Co","#eee6ff","Codecov","Students","Development","Coverage reports for private and public code","Verify enrollment with GitHub Education. Find Codecov in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Codecov","2026-12-22"],
+["pack67","PO","#eee6ff","POEditor","Students","Productivity","One year of Plus translation management","Verify enrollment with GitHub Education. Find POEditor in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20POEditor","2026-12-22"],
+["pack68","CA","#eee6ff","CARTO","Students","Development","Expanded mapping database capacity","Verify enrollment with GitHub Education. Find CARTO in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20CARTO","2026-12-22"],
+["pack69","De","#eee6ff","DeepScan","Students","Development","Six months of code quality analysis","Verify enrollment with GitHub Education. Find DeepScan in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20DeepScan","2026-12-22"],
+["pack70","Ho","#eee6ff","Honeybadger","Students","Development","One year of Small plan error monitoring","Verify enrollment with GitHub Education. Find Honeybadger in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Honeybadger","2026-12-22"],
+["pack71","Co","#eee6ff","ConfigCat","Students","Development","Feature controls for up to 1,000 flags","Verify enrollment with GitHub Education. Find ConfigCat in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20ConfigCat","2026-12-22"],
+["pack72","Go","#eee6ff","GoRails","Students","Learning","One year of Rails tutorials","Verify enrollment with GitHub Education. Find GoRails in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20GoRails","2026-12-22"],
+["pack73","Po","#eee6ff","PopSQL","Students","Development","Premium SQL collaboration during enrollment","Verify enrollment with GitHub Education. Find PopSQL in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20PopSQL","2026-12-22"],
+["pack74","SQ","#eee6ff","SQLGate","Students","Development","One year with most Standard database tools","Verify enrollment with GitHub Education. Find SQLGate in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20SQLGate","2026-12-22"],
+["pack75","De","#eee6ff","DevCycle","Students","Development","One year of Starter feature management","Verify enrollment with GitHub Education. Find DevCycle in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20DevCycle","2026-12-22"],
+["pack76","Ap","#eee6ff","Appfigures","Students","Marketing","One year of app performance analytics","Verify enrollment with GitHub Education. Find Appfigures in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Appfigures","2026-12-22"],
+["pack77","Bl","#eee6ff","Blockchair","Students","Development","100,000 blockchain data requests","Verify enrollment with GitHub Education. Find Blockchair in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Blockchair","2026-12-22"],
+["pack78","Va","#eee6ff","Vaadin","Students","Development","Pro access to web components","Verify enrollment with GitHub Education. Find Vaadin in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Vaadin","2026-12-22"],
+["pack79","Th","#eee6ff","Themeisle","Students","Design","One year of the Neve Agency WordPress theme","Verify enrollment with GitHub Education. Find Themeisle in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Themeisle","2026-12-22"],
+["pack80","To","#eee6ff","Tower","Students","Development","Six months of Pro Git tools before discounts","Verify enrollment with GitHub Education. Find Tower in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Tower","2026-12-22"],
+["pack81","Da","#eee6ff","Dashlane","Students","Security","Six months of Premium password management","Verify enrollment with GitHub Education. Find Dashlane in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20Dashlane","2026-12-22"],
+["pack82","Sy","#eee6ff","SymfonyCasts","Students","Learning","Three months of PHP video training","Verify enrollment with GitHub Education. Find SymfonyCasts in the pack and check partner limits and renewal pricing.","https://education.github.com/pack#:~:text=About%20SymfonyCasts","2026-12-22"]
 ]
 const stages=['Save +','Saved','Preparing','Applied','Approved','Declined']
 const key='unlockai.v1'
@@ -111,6 +224,8 @@ function render(){
  for(const [id,mark,color,name,group,type,benefit,info,url,checked,end] of programs){
   const expired=end && end<today
   if(tracking?!statusMap[id]:expired)continue
+  const route=id.startsWith('pack')&&id!=='pack'?'pack':'direct'
+  if($('channel').value && $('channel').value!==route)continue
   if(audience && group!==audience && group!=='Everyone')continue
   if(category && type!==category)continue
   if(![name,group,type,benefit,info].join(' ').toLowerCase().includes(q))continue
@@ -119,7 +234,7 @@ function render(){
   <h3>${name}</h3><strong>${benefit}</strong><p>${info}</p>
   <details><summary>Dates &amp; source</summary>Reviewed ${checked} · ${end?'Ends '+end:'No deadline recorded'}<br>${new URL(url).hostname}</details>
   <div class="row bottom"><select aria-label="Track ${name}">${stages.map((s,i)=>'<option value="'+i+'">'+(!i&&statusMap[id]?'Remove':s)+'</option>').join('')}</select>
-  ${expired?'Closed':'<a target="_blank" rel="noopener noreferrer" href="'+url+'">View program ↗</a>'}</div>`
+  ${expired?'Closed':'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+(route==='pack'?'Open pack':'View program')+' ↗</a>'}</div>`
   const picker=card.querySelector('select')
   picker.value=statusMap[id]||0
   picker.onchange=()=>{
@@ -138,13 +253,13 @@ function render(){
 }
 function show(mode){
  tracking=mode
- for(const id of ['query','who','topic'])$(id).value=''
+ for(const id of ['query','who','topic','channel'])$(id).value=''
  render()
 }
 $('track').onclick=()=>show(true)
 $('browse').onclick=()=>show(false)
 $('clear').onclick=()=>show(tracking)
-for(const id of ['who','topic','query'])$(id).oninput=render
+for(const id of ['who','topic','query','channel'])$(id).oninput=render
 $('match').onclick=()=>{
  $('person').innerHTML=$('who').innerHTML
  $('need').innerHTML=$('topic').innerHTML
